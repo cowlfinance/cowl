@@ -30,7 +30,7 @@
     html: () => `
     <section class="hero">
       <h1 tabindex="-1">Private <em>DeFi</em> <span class="chs">${U.mk('c-rh')}${U.mk('tk-eth')}</span></h1>
-      <p class="lead">One <code>${C.idPrefix}</code> ID for Ethereum and ${C.chain.name}, private inside a pool that is still being built.</p>
+      <p class="lead">One <code>${C.idPrefix}</code> ID for Ethereum and ${C.chain.name}. Shield ETH or $${C.ticker} in a private pool, live today.</p>
       ${U.launched()
         ? `<a class="ann" href="${U.buyUrl()}" target="_blank" rel="noopener">${svg(I.star)}<b>Live</b><span>Buy $${T} on ${C.launch.venue}</span><span aria-hidden="true">↗</span></a>`
         : `<a class="ann" href="${C.launch.url}" target="_blank" rel="noopener">${svg(I.star)}<b>Soon</b><span>$${T} launches on ${C.launch.venue}</span><span aria-hidden="true">↗</span></a>`}
@@ -50,7 +50,7 @@
 
     <section class="sec">
       <div class="sec-h"><h2>One ID, <em>both chains</em>.</h2><a class="pill" href="#/bridge">Bridge →</a></div>
-      <p class="sec-sub">The design: settled on Ethereum, proven across, private on ${C.chain.name}. Sign-in and the ${C.idPrefix} ID work today; the bridge and the pool are not live yet.</p>
+      <p class="sec-sub">The design: settled on Ethereum, proven across, private on ${C.chain.name}. Sign-in, the ${C.idPrefix} ID and the private pool (Shield) work today; the bridge is not live yet.</p>
       <div class="box">
         <div class="oid-top">
           <div class="side">${U.mk('tk-eth')}Ethereum</div>
@@ -171,18 +171,18 @@
 
   const ASSETS = [
     U.launched()
-      ? { sym: 'COWL', h: `$${T}, <em>live on ${C.chain.short}</em>.`, sub: `Launched on ${C.launch.venue}. Staking ${C.contracts.staking ? 'is live' : 'opens soon'}; private use comes with the pool.`,
+      ? { sym: 'COWL', h: `$${T}, <em>live on ${C.chain.short}</em>.`, sub: `Launched on ${C.launch.venue}. Staking ${C.contracts.staking ? 'is live' : 'opens soon'}; Shield keeps it private.`,
         stats: [['<span data-a-holders>…</span>', 'holders'], ['<span data-a-supply>…</span>', 'supply'], [C.launch.venue, 'where it trades']],
         go: [`Buy $${T} ↗`, U.buyUrl()], more: [['Token page →', '#/cowl'], ['Follow on X →', C.links.x]], about: `Holders and transfers on <a href="${C.chain.explorer}/token/${C.contracts.COWL}" target="_blank" rel="noopener">Blockscout</a>` }
       : { sym: 'COWL', h: `$${T}, <em>launching on ${C.launch.venue}</em>.`, sub: `${T} launches on ${C.launch.venue}, on ${C.chain.name}. Its address will be posted only here and on ${C.links.xHandle}: trust no other.`,
         stats: [['Soon', 'launch on ' + C.launch.venue], [C.chain.short, 'where it lives'], ['MIT', 'open source']],
-        go: [`${C.launch.venue} ↗`, C.launch.url], more: [['Follow on X →', C.links.x], ['Whitepaper →', '#/whitepaper']], about: 'Staking opens after launch; private use comes with the pool' },
+        go: [`${C.launch.venue} ↗`, C.launch.url], more: [['Follow on X →', C.links.x], ['Whitepaper →', '#/whitepaper']], about: 'Staking opens after launch; Shield keeps it private' },
     { sym: 'cETH', h: 'cETH is ETH that <em>earns privately, on either chain</em>.', sub: 'Shield ETH and it becomes cETH: same value, nobody sees what you do with it.',
-      stats: [['1 : 1', 'with ETH, in and out'], ['2', 'chains it earns on'], ['Soon', 'opens with the pool']], go: ['See how it works', '#/defi'], more: [['Whitepaper →', '#/whitepaper']], about: 'Not live yet: cETH comes with the private pool' },
+      stats: [['1 : 1', 'with ETH, in and out'], ['2', 'chains it earns on'], ['Not yet', 'not built']], go: ['See how it works', '#/defi'], more: [['Whitepaper →', '#/whitepaper']], about: 'Not live yet: cETH is not built' },
     { sym: 'cUSD', h: 'cUSD is a dollar, <em>private on Robinhood</em>.', sub: 'Backed one for one by USDG, or borrowed against what you hold. Nobody can tie the loan to you.',
-      stats: [['1 : 1', 'with USDG'], ['Nobody', 'can tie the loan to you'], ['Any time', 'to repay and take it back']], go: ['Borrow cUSD', '#/borrow'], more: [['Borrow page →', '#/borrow']], about: 'Not live yet: cUSD comes with the private pool. USDG is the dollar stablecoin on ' + C.chain.name },
+      stats: [['1 : 1', 'with USDG'], ['Nobody', 'can tie the loan to you'], ['Any time', 'to repay and take it back']], go: ['Borrow cUSD', '#/borrow'], more: [['Borrow page →', '#/borrow']], about: 'Not live yet: cUSD is not built. USDG is the dollar stablecoin on ' + C.chain.name },
     { sym: 'TSLA', label: 'Stocks', h: 'Stock tokens, <em>held privately</em>.', sub: `Buy TSLA, NVDA, SPY and more on ${C.chain.name}, and keep the position to yourself.`,
-      stats: [['1 : 1', 'with the stock token'], ['Nobody', 'sees your position'], ['24 / 7', 'to trade and move']], go: ['Buy privately', '#/defi'], more: [['Borrow against them →', '#/borrow']], about: 'Stock tokens are issued on ' + C.chain.name + '; holding them privately comes with the pool, not live yet' },
+      stats: [['1 : 1', 'with the stock token'], ['Nobody', 'sees your position'], ['24 / 7', 'to trade and move']], go: ['Buy privately', '#/defi'], more: [['Borrow against them →', '#/borrow']], about: 'Stock tokens are issued on ' + C.chain.name + '; holding them privately is not built yet' },
   ];
   function assets(box, cur = 0) {
     const a = ASSETS[cur];
@@ -287,7 +287,7 @@
   /* ─────────────── DeFi ─────────────── */
   V.defi = {
     title: `${C.name} defi`,
-    html: (p) => { const t = p[0] || 'swap'; return head('DeFi', U.launched() ? `Swap and stake $${T} today, in public. Private swaps and farms come with the pool.` : 'Swap, farm and stake. Staking comes first; private swaps and farms come with the pool.', `<div>${segLinks(U.launched() ? [['#/defi', 'Swap'], ['#/defi/stake', 'Stake']] : [['#/defi', 'Swap'], ['#/defi/farm', 'Farm'], ['#/defi/stake', 'Stake']], t === 'swap' ? '#/defi' : '#/defi/' + t)}</div>`) + '<div id="dh"></div>'; },
+    html: (p) => { const t = p[0] || 'swap'; return head('DeFi', U.launched() ? `Swap and stake $${T} today, in public, and shield it in the private pool. Private swaps and farms are not built yet.` : 'Swap, farm and stake. Staking comes first; private swaps and farms are not built yet.', `<div>${segLinks(U.launched() ? [['#/defi', 'Swap'], ['#/defi/stake', 'Stake']] : [['#/defi', 'Swap'], ['#/defi/farm', 'Farm'], ['#/defi/stake', 'Stake']], t === 'swap' ? '#/defi' : '#/defi/' + t)}</div>`) + '<div id="dh"></div>'; },
     mount(el, p) {
       const t = p[0] || 'swap', h = el.querySelector('#dh');
       if (t === 'swap') U.moveCard(h, { start: 'swap' });
@@ -334,7 +334,7 @@
       if (t === 'move') return U.moveCard(h, { start: 'bridge' });
       if (t === 'swap') return U.moveCard(h, { start: 'swap' });
       if (t === 'notes') { h.innerHTML = `<div class="narrow">${U.soon('Notes')}<div class="card" style="margin-top:14px"><h3>Your notes</h3><p class="note">${U.signedIn() ? 'No notes yet. Private value you bridge or shield shows here, to merge, split or follow while it moves.' : 'Sign in to see your notes.'}</p>${U.signedIn() ? '' : '<button class="go" data-si>Sign in</button>'}</div></div>`; h.querySelector('[data-si]')?.addEventListener('click', () => U.signIn()); return; }
-      if (t === 'providers') { h.innerHTML = `<div class="narrow"><div class="card" style="margin-top:22px"><h3>Providers</h3><p class="note">Providers front fast moves and swaps, and are paid a fee. Anyone can be one. None run yet: they come with the private pool.</p><a class="btn" href="#/build" style="margin-top:14px">How to run one →</a></div></div>`; return; }
+      if (t === 'providers') { h.innerHTML = `<div class="narrow"><div class="card" style="margin-top:22px"><h3>Providers</h3><p class="note">Providers front fast moves and swaps, and are paid a fee. Anyone can be one. None run yet: they are not built.</p><a class="btn" href="#/build" style="margin-top:14px">How to run one →</a></div></div>`; return; }
       const way = (b, s, href = '#/bridge/move') => `<a class="way" href="${href}"><b>${b} →</b><span>${s}</span></a>`;
       h.innerHTML = `<div class="narrow" style="margin-top:18px">${U.poolLive() ? '' : U.soon("cowl's bridge")}</div><p class="pg-note">Pick what you have and where it should go. Each route shows its time and fee.</p>
       <div class="bro wrap">
@@ -409,7 +409,7 @@
         set('[data-h]', '<span class="dot"></span>Checking borrowing capacity…'); set('[data-c]', 'Checking the prices…');
         setTimeout(() => {
           if (!h.isConnected) return;
-          set('[data-h]', '<span class="dot"></span>Borrowing is not live yet'); set('[data-c]', 'Vaults come with the private pool. Nothing can be deposited or borrowed yet.');
+          set('[data-h]', '<span class="dot"></span>Borrowing is not live yet'); set('[data-c]', 'Vaults are not built yet. Nothing can be deposited or borrowed.');
           set('[data-b1]', '<span class="dot"></span> Not live'); set('[data-b2]', '<span class="dot"></span> Not live');
           set('[data-room1]', '—'); set('[data-room2]', '—');
         }, 900);
@@ -426,13 +426,13 @@
   /* ─────────────── Rewards ─────────────── */
   V.rewards = {
     title: `${C.name} rewards`,
-    html: () => head('Rewards', U.live.on('staking') ? `${T} staking rewards, read live from ${C.chain.name}. Points and farms come with the private pool.` : `Staking rewards start when staking for $${T} opens${U.launched() ? '' : ', after launch'}. Points and farms come with the private pool.`) + `<div class="narrow">
+    html: () => head('Rewards', U.live.on('staking') ? `${T} staking rewards, read live from ${C.chain.name}. Points and farms are not built yet.` : `Staking rewards start when staking for $${T} opens${U.launched() ? '' : ', after launch'}. Points and farms are not built yet.`) + `<div class="narrow">
       ${U.launched() ? `<form class="inp" style="margin-top:24px;height:56px" data-f><input placeholder="0x address on ${C.chain.short}" aria-label="Address to check" data-q spellcheck="false"><button class="btn sm" type="submit" aria-label="Check">→</button></form>
       <div class="center" style="margin-top:12px"><button class="btn" data-cw>${U.signedIn() ? 'Check my wallet' : 'Connect wallet'}</button></div>
       <div data-res></div>` : launchCard()}
       <p class="lbl"><span>${U.live.on('staking') ? 'Live' : 'Next'}</span><span>paid in ${T}</span></p>
       <div class="lst"><a class="li" href="#/cowl/stake"><span class="ic">${svg(I.coin)}</span><span><b>Stake ${T}</b><small>${U.live.on('staking') ? '<span class="dot on"></span> Rewards stream every second from the staking contract' : `Opens ${U.launched() ? 'soon' : 'after launch'}`}</small></span><span class="n" data-rapr>${U.live.on('staking') ? '…' : '—'}<small>now</small></span><span class="btn sm">Stake</span></a></div>
-      <p class="lbl"><span>With the private pool</span><span>not live yet</span></p>
+      <p class="lbl"><span>Later</span><span>not live yet</span></p>
       <div class="lst">
         ${[['#/defi/farm', I.pool, 'Farms', `${T}/ETH and private pools, paid in ${T}`], ['#/quiver', I.star, 'Quiver points', 'Points for private deposits'], ['#/tasks', I.check, 'Tasks', `Small jobs paid in ${T}`], ['#/prove', I.spark, 'Prove', 'Lend a device to the prover swarm']].map(([h, ic, b, s]) =>
           `<a class="li" href="${h}"><span class="ic">${svg(ic)}</span><span><b>${b}</b><small>${s}</small></span><span class="n mute" style="font-size:12px">not live yet</span>${svg(I.chev, 'chev')}</a>`).join('')}
@@ -445,7 +445,7 @@
       const res = el.querySelector('[data-res]'), F = U.live.fmt;
       const box = (inner) => `<div class="card" style="margin-top:18px">${inner}</div>`;
       const show = async (q) => {
-        if (!/^0x[0-9a-fA-F]{40}$/.test(q)) { res.innerHTML = box(`<p class="note" style="margin:0">Enter an 0x address on ${C.chain.name}. Private balances, for ${C.idPrefix} IDs, come with the pool.</p>`); return; }
+        if (!/^0x[0-9a-fA-F]{40}$/.test(q)) { res.innerHTML = box(`<p class="note" style="margin:0">Enter an 0x address on ${C.chain.name}. Private balances are not shown here: only their owner can open them, on Shield.</p>`); return; }
         res.innerHTML = box('<p class="note" style="margin:0">Reading it from the chain…</p>');
         try {
           const r = await U.live.rewardsOf(q);
@@ -472,7 +472,7 @@
   V.chain = {
     title: `Stake ${T}`,
     html: () => head(`Stake <em>${T}</em>`, U.live.on('staking') ? `Stake ${T} on ${C.chain.name} and earn ${T}, every second.` : `Staking opens ${U.launched() ? 'soon' : 'after $' + T + ' launches'}.`) + `<div id="stk"></div>` +
-      (U.live.on('staking') ? `<div class="narrow"><div class="card" style="margin-top:22px"><h3>What is public</h3><dl class="kv"><dt>Public</dt><dd style="font-family:var(--sans);max-width:360px">Your stake and your rewards, like any token on ${C.chain.short}.</dd><dt>Private</dt><dd style="font-family:var(--sans);max-width:360px">Private staking comes with the pool, which is not live yet.</dd><dt>Contract</dt><dd style="font-family:var(--sans);max-width:360px"><a href="${C.chain.explorer}/address/${C.contracts.staking}" target="_blank" rel="noopener">Staking on Blockscout ↗</a></dd></dl></div></div>` : ''),
+      (U.live.on('staking') ? `<div class="narrow"><div class="card" style="margin-top:22px"><h3>What is public</h3><dl class="kv"><dt>Public</dt><dd style="font-family:var(--sans);max-width:360px">Your stake and your rewards, like any token on ${C.chain.short}.</dd><dt>Private</dt><dd style="font-family:var(--sans);max-width:360px">Private staking is not built yet. To hold $${T} privately, use Shield.</dd><dt>Contract</dt><dd style="font-family:var(--sans);max-width:360px"><a href="${C.chain.explorer}/address/${C.contracts.staking}" target="_blank" rel="noopener">Staking on Blockscout ↗</a></dd></dl></div></div>` : ''),
     mount: (el) => stakeCard(el.querySelector('#stk')),
   };
   V.quiver = {
@@ -489,7 +489,7 @@
   };
   V.orders = {
     title: `${T} orders`,
-    html: () => head(`${T} <em>orders</em>`, `Limit orders for ${T} open with its market.`) + `<div class="narrow"><div class="card" style="margin-top:22px">${U.launched() ? `<h3>Not live yet</h3><p class="note">Limit orders come with the private pool. Today $${T} trades on ${C.launch.venue}: <a href="${U.buyUrl()}" target="_blank" rel="noopener">buy it there ↗</a></p>` : `<h3>Not launched yet</h3><p class="note">$${T} launches on <a href="${C.launch.url}" target="_blank" rel="noopener">${C.launch.venue} ↗</a>. Limit orders come with the private pool.</p>`}</div></div>`,
+    html: () => head(`${T} <em>orders</em>`, `Limit orders for ${T} open with its market.`) + `<div class="narrow"><div class="card" style="margin-top:22px">${U.launched() ? `<h3>Not live yet</h3><p class="note">Limit orders are not built yet. Today $${T} trades on ${C.launch.venue}: <a href="${U.buyUrl()}" target="_blank" rel="noopener">buy it there ↗</a></p>` : `<h3>Not launched yet</h3><p class="note">$${T} launches on <a href="${C.launch.url}" target="_blank" rel="noopener">${C.launch.venue} ↗</a>. Limit orders are not built yet.</p>`}</div></div>`,
   };
   V.etch = {
     title: 'Etch',
@@ -540,7 +540,7 @@
   };
   V.praxis = {
     title: 'Praxis',
-    html: () => head('Praxis', `The setup ceremony for the private pool's proofs: one honest contribution is enough to keep everyone safe.`) + `<div class="narrow"><p class="soon"><span class="dot"></span>There is no ceremony yet: it needs the pool's circuits, which are not built. Trying it here sends nothing.</p><div class="card" style="margin-top:14px"><span class="k">Ceremony</span><h3 style="margin-top:8px">Move your pointer in the box</h3><div data-pad style="height:160px;border-radius:12px;border:1px dashed var(--hair-2);margin-top:12px;display:grid;place-items:center;font:12px var(--mono);color:var(--mute);cursor:crosshair">0 / 256 bits</div><dl class="kv"><dt>Yours</dt><dd data-y>—</dd></dl><button class="go" data-go disabled>Contribute</button></div></div>`,
+    html: () => head('Praxis', `The setup ceremony for the private pool's proofs: one honest contribution is enough to keep everyone safe.`) + `<div class="narrow"><p class="soon"><span class="dot"></span>cowl runs no ceremony of its own: the live private pool uses tacit's circuit and its 176-contribution setup. Trying it here sends nothing.</p><div class="card" style="margin-top:14px"><span class="k">Ceremony</span><h3 style="margin-top:8px">Move your pointer in the box</h3><div data-pad style="height:160px;border-radius:12px;border:1px dashed var(--hair-2);margin-top:12px;display:grid;place-items:center;font:12px var(--mono);color:var(--mute);cursor:crosshair">0 / 256 bits</div><dl class="kv"><dt>Yours</dt><dd data-y>—</dd></dl><button class="go" data-go disabled>Contribute</button></div></div>`,
     mount(el) {
       let bits = 0, h = 0; const pad = el.querySelector('[data-pad]'), go = el.querySelector('[data-go]');
       pad.addEventListener('pointermove', (e) => { if (bits >= 256) return; h = (h * 31 + e.clientX * 7 + e.clientY + performance.now()) >>> 0; bits += 2; pad.textContent = `${Math.min(bits, 256)} / 256 bits`; if (bits >= 256) { go.disabled = false; pad.textContent = 'enough · ' + h.toString(16); } });
@@ -560,13 +560,13 @@
   };
   V.qday = {
     title: 'Q-Day',
-    html: () => head('Q-Day', 'The day a quantum computer can forge a signature, and how the private pool is designed for it.') + `<div class="doc"><h2>Status</h2><p>The private pool is not built yet. This page is its design, not something live.</p><h2>What is at risk</h2><p>Wallet signatures (ECDSA) and zero-knowledge proofs rest on problems a large quantum computer could solve. Value whose public key has been seen on-chain would be the first at risk.</p><h2>How the pool is designed</h2><ul><li>Notes in the pool would never show a public key: only commitments and proofs.</li><li>The pool would be able to move to a hash-based proof system without anyone moving their funds.</li><li>A post-quantum exit would let every note leave to a new key in one step, if Q-Day comes early.</li></ul><h2>What you can do today</h2><p>Avoid reusing an address that has already signed, and keep your passkey or wallet backup safe.</p></div>`,
+    html: () => head('Q-Day', 'The day a quantum computer can forge a signature, and how the private pool is designed for it.') + `<div class="doc"><h2>Status</h2><p>The private pool live on cowl.pw is tacit's EVM pool. Its proofs are Groth16 over BN254, which a large quantum computer could break. The quantum-safe pool on this page is a design, not built.</p><h2>What is at risk</h2><p>Wallet signatures (ECDSA) and zero-knowledge proofs rest on problems a large quantum computer could solve. Value whose public key has been seen on-chain would be the first at risk.</p><h2>How the pool is designed</h2><ul><li>Notes in the pool would never show a public key: only commitments and proofs.</li><li>The pool would be able to move to a hash-based proof system without anyone moving their funds.</li><li>A post-quantum exit would let every note leave to a new key in one step, if Q-Day comes early.</li></ul><h2>What you can do today</h2><p>Avoid reusing an address that has already signed, and keep your passkey or wallet backup safe.</p></div>`,
   };
 
   /* ─────────────── docs ─────────────── */
   V.whitepaper = {
     title: 'Whitepaper',
-    html: () => head(`${C.name} <em>design</em>`, `How private DeFi on ${C.chain.name} is meant to work: one note, two homes. A design, not yet built.`) + `<div class="doc"><h2>Status</h2><p>$${T} ${U.launched() ? 'launched' : 'launches'} on ${C.launch.venue}, on ${C.chain.name}; staking for it ${C.contracts.staking ? 'is live' : U.launched() ? 'opens soon' : 'opens after launch'}. The private pool this paper describes is not built yet.</p><h2>Abstract</h2><p>${C.name} is designed as a confidential pool on ${C.chain.name}, an Ethereum rollup. Assets enter the pool as notes whose amounts and owners are hidden by commitments; every move inside it is proven by a zero-knowledge proof made on the user's own device. The same note can be swapped, lent against, farmed, staked or paid without leaving the pool, and can be withdrawn to any address on ${C.chain.short} or Ethereum.</p><h2>The pool</h2><p>A single immutable contract keeps a Merkle tree of note commitments and a set of spent nullifiers. There is no owner and no upgrade key. A relayer may submit a user's proof and be paid from the note, so a user never needs public gas.</p><h2>Markets</h2><p>Swaps would route through the public pools on ${C.chain.name} (Uniswap v4) with the proof binding the minimum output, so what is traded is public but who traded is not. Stock tokens issued on ${C.chain.name} would be supported like any other token.</p><h2>The token</h2><p>${T} ${U.launched() ? 'launched' : 'launches'} on ${C.launch.venue}; its supply is read from the token itself. Stakers earn a share of every fee the pool takes.</p><h2>Credit</h2><p>${C.name}'s design and interface are forked from <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener">tacit</a> (MIT).</p></div>`,
+    html: () => head(`${C.name} <em>design</em>`, `How private DeFi on ${C.chain.name} is meant to work: one note, two homes. Shield is live today; the rest is a design.`) + `<div class="doc"><h2>Status</h2><p>$${T} ${U.launched() ? 'launched' : 'launches'} on ${C.launch.venue}, on ${C.chain.name}; staking for it ${C.contracts.staking ? 'is live' : U.launched() ? 'opens soon' : 'opens after launch'}. Shield, private send and unshield are live on tacit's EVM pool; the rest of what this paper describes (the bridge, private swaps, notes across two chains) is not built yet.</p><h2>Abstract</h2><p>${C.name} is designed as a confidential pool on ${C.chain.name}, an Ethereum rollup. Assets enter the pool as notes whose amounts and owners are hidden by commitments; every move inside it is proven by a zero-knowledge proof made on the user's own device. The same note can be swapped, lent against, farmed, staked or paid without leaving the pool, and can be withdrawn to any address on ${C.chain.short} or Ethereum.</p><h2>The pool</h2><p>A single immutable contract keeps a Merkle tree of note commitments and a set of spent nullifiers. There is no owner and no upgrade key. A relayer may submit a user's proof and be paid from the note, so a user never needs public gas.</p><h2>Markets</h2><p>Swaps would route through the public pools on ${C.chain.name} (Uniswap v4) with the proof binding the minimum output, so what is traded is public but who traded is not. Stock tokens issued on ${C.chain.name} would be supported like any other token.</p><h2>The token</h2><p>${T} ${U.launched() ? 'launched' : 'launches'} on ${C.launch.venue}; its supply is read from the token itself. Stakers earn a share of every fee the pool takes.</p><h2>Credit</h2><p>${C.name}'s design and interface are forked from <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener">tacit</a> (MIT).</p></div>`,
   };
   V.build = {
     title: 'Build',
@@ -574,18 +574,18 @@
 Chain ID     ${C.chain.id} (${C.chain.hex})
 RPC          ${C.chain.rpcs[0]}
 Explorer     ${C.chain.explorer}
-Currency     ETH</pre><h2>Contracts on ${C.chain.short}</h2><pre>${Object.entries(C.contracts).map(([k, v]) => k.padEnd(16) + (v || (k === 'pool' ? '(not built yet)' : '—'))).join('\n')}</pre><h2>Add the network to a wallet</h2><pre>await ethereum.request({
+Currency     ETH</pre><h2>Contracts on ${C.chain.short}</h2><pre>${Object.entries(C.contracts).filter(([k]) => k !== 'pool').map(([k, v]) => k.padEnd(16) + (v || '—')).join('\n')}</pre><h2>Private pools (tacit's EVM pool)</h2><pre>${Object.entries(C.privatePools || {}).map(([s, p]) => (s + ' pool').padEnd(16) + p.pool + '\n' + (s + ' router').padEnd(16) + p.router).join('\n')}</pre><h2>Add the network to a wallet</h2><pre>await ethereum.request({
   method: 'wallet_addEthereumChain',
   params: [{ chainId: '${C.chain.hex}', chainName: '${C.chain.name}',
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
     rpcUrls: ['${C.chain.rpcs[0]}'], blockExplorerUrls: ['${C.chain.explorer}'] }]
 });</pre><h2>Source</h2>${C.links.source ? `<p>All of ${C.name}'s code is public: this site, the contracts with their tests, and the launch script, at <a href="${C.links.source}" target="_blank" rel="noopener">${C.links.source.replace('https://', '')} ↗</a>. The site is a fork of <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener">tacit</a> (MIT).</p><pre>git clone --recurse-submodules ${C.links.source}
 cd ${C.links.source.split('/').pop()}/contracts
-forge test</pre>` : `<p>The site is a fork of <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener">tacit</a> (MIT).</p>`}<h2>Providers and nodes</h2><p>In the design, providers front fast bridge moves for a fee, and nodes index the pool and serve the inputs to proofs. Neither exists yet: both come with the private pool, which is not built.</p></div>`,
+forge test</pre>` : `<p>The site is a fork of <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener">tacit</a> (MIT).</p>`}<h2>Providers and nodes</h2><p>In the design, providers front fast bridge moves for a fee, and nodes index the pool and serve the inputs to proofs. Neither exists yet. The live private pool is tacit's EVM pool, and ETH spends there can go through tacit's relay.</p></div>`,
   };
   V.security = {
     title: 'Security',
-    html: () => head('Security', 'What is trusted, what is not, and how to tell us about a problem.') + `<div class="doc"><h2>Status</h2><p>${U.launched() ? `$${T} is live: <a href="${C.chain.explorer}/token/${C.contracts.COWL}" target="_blank" rel="noopener" class="mono">${C.contracts.COWL}</a>. Any other address is not $${T}.` : `$${T} has not launched yet. It launches on ${C.launch.venue}, and its address will be posted only here and on ${C.links.xHandle}.`} The private pool is not built yet.</p><h2>Trust</h2><ul><li>Staking (${C.contracts.staking ? 'live' : 'opens after launch'}): its owner can add rewards and return tokens sent by mistake, and can never touch staked ${T}.</li><li>Locks: only a lock's owner can withdraw it, and only after its date.</li><li>The private pool is designed with no custodian, no multisig and no upgrade key, and proofs made on your device.</li><li>This site never asks for a seed phrase or a private key. Anyone who does is not us.</li></ul>${C.testRun ? `<h2>Not $${T}</h2><p>Before launch, a test token also named cowl (COWL) was deployed at <a class="mono" href="${C.chain.explorer}/token/${C.testRun.COWL}" target="_blank" rel="noopener">${C.testRun.COWL}</a>, with a test staking contract and a test governor, from <a class="mono" href="${C.chain.explorer}/address/${C.testRun.deployer}" target="_blank" rel="noopener">${C.testRun.deployer.slice(0, 10)}…</a>. It was only for testing: it is not $${T}, it is not sold, and this site does not use it.</p>` : ''}<h2>Report an issue</h2><p>Message ${C.links.xHandle} on X, and please do not post it in public until it is fixed. There is no bug bounty yet.</p></div>`,
+    html: () => head('Security', 'What is trusted, what is not, and how to tell us about a problem.') + `<div class="doc"><h2>Status</h2><p>${U.launched() ? `$${T} is live: <a href="${C.chain.explorer}/token/${C.contracts.COWL}" target="_blank" rel="noopener" class="mono">${C.contracts.COWL}</a>. Any other address is not $${T}.` : `$${T} has not launched yet. It launches on ${C.launch.venue}, and its address will be posted only here and on ${C.links.xHandle}.`} The private pool on cowl.pw is tacit's EVM pool, for ETH and $${T}; its contracts have not been audited by a security firm.</p><h2>Trust</h2><ul><li>Staking (${C.contracts.staking ? 'live' : 'opens after launch'}): its owner can add rewards and return tokens sent by mistake, and can never touch staked ${T}.</li><li>Locks: only a lock's owner can withdraw it, and only after its date.</li><li>The private pool is designed with no custodian, no multisig and no upgrade key, and proofs made on your device.</li><li>This site never asks for a seed phrase or a private key. Anyone who does is not us.</li></ul>${C.testRun ? `<h2>Not $${T}</h2><p>Before launch, a test token also named cowl (COWL) was deployed at <a class="mono" href="${C.chain.explorer}/token/${C.testRun.COWL}" target="_blank" rel="noopener">${C.testRun.COWL}</a>, with a test staking contract and a test governor, from <a class="mono" href="${C.chain.explorer}/address/${C.testRun.deployer}" target="_blank" rel="noopener">${C.testRun.deployer.slice(0, 10)}…</a>. It was only for testing: it is not $${T}, it is not sold, and this site does not use it.</p>` : ''}<h2>Report an issue</h2><p>Message ${C.links.xHandle} on X, and please do not post it in public until it is fixed. There is no bug bounty yet.</p></div>`,
   };
   V.stats = {
     title: 'Stats',
@@ -596,7 +596,7 @@ forge test</pre>` : `<p>The site is a fork of <a href="https://github.com/src-co
       <div class="card"><span class="k">$${T} holders</span><span class="big-n num" data-h>${U.launched() ? '…' : '—'}</span><p data-tr>${U.launched() ? 'reading…' : 'after launch on ' + C.launch.venue}</p></div>
       <div class="card"><span class="k">$${T} supply</span><span class="big-n num" data-sup>${U.launched() ? '…' : '—'}</span><p>${U.launched() ? 'total, read from the token' : 'set at launch'}</p></div>
       <div class="card"><span class="k">$${T} staked</span><span class="big-n num" data-st>${U.live.on('staking') ? '…' : '—'}</span><p data-apr>${U.live.on('staking') ? 'reading…' : 'staking opens ' + (U.launched() ? 'soon' : 'after launch')}</p></div></div>
-      <p class="pg-note">The private pool is not live yet, so it has no figures.</p>`,
+      <p class="pg-note">Private pool figures are not on this page yet.</p>`,
     mount(el) {
       const set = (s, v) => { const n = el.querySelector(s); if (n) n.textContent = v; };
       const read = async () => {

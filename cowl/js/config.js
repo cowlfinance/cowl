@@ -60,7 +60,7 @@ window.CONFIG = {
     lock: '0xded1d1e9ae71777b7f5bffb53b01a984959c333d',      // public time-locks for any token or LP position
     governor: '',      // needs a token with votes: none at launch
     vesting: '',       // team vesting (optional)
-    pool: '',          // the private pool: not built yet
+    pool: '',          // cowl's own pool contract: none. The private pools in use are tacit's (privatePools above).
   },
 
   /* prices in USD. ETH is read live from CoinGecko when the page opens (this is the fallback).

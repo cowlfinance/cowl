@@ -45,7 +45,7 @@
   async function run(label, steps) {
     if (!U.signedIn()) { U.signIn(); return false; }
     if (W.state.kind !== 'wallet') {
-      U.sheet({ title: label, body: `<p style="margin-top:0">This needs a signature from a wallet that holds ${T} on ${C.chain.name}. A passkey wallet keeps private notes only, and those are not live yet.</p><button class="go" data-x type="button">Got it</button>` });
+      U.sheet({ title: label, body: `<p style="margin-top:0">This needs a signature from a wallet that holds ${T} on ${C.chain.name}. A passkey wallet cannot sign it yet.</p><button class="go" data-x type="button">Got it</button>` });
       return false;
     }
     try {
@@ -205,7 +205,7 @@
       if (!who) { kv.innerHTML = '<dt>Public</dt><dd><a href="#" data-in>Sign in with a wallet</a> to see it</dd>'; const a = kv.querySelector('[data-in]'); if (a) a.onclick = (e) => { e.preventDefault(); U.signIn(); }; return; }
       try {
         const [bal, staked, earned] = await Promise.all([num(X.COWL, SEL.balanceOf, who), X.staking ? num(X.staking, SEL.balanceOf, who) : 0n, X.staking ? num(X.staking, SEL.earned, who) : 0n]);
-        kv.innerHTML = `<dt>Public</dt><dd>${fmt(bal)} ${T}</dd>${X.staking ? `<dt>Staked</dt><dd>${fmt(staked)} ${T}</dd><dt>Rewards waiting</dt><dd>${fmt(earned, 4)} ${T}</dd>` : ''}<dt>Private, in notes</dt><dd class="mute">not live yet</dd>`;
+        kv.innerHTML = `<dt>Public</dt><dd>${fmt(bal)} ${T}</dd>${X.staking ? `<dt>Staked</dt><dd>${fmt(staked)} ${T}</dd><dt>Rewards waiting</dt><dd>${fmt(earned, 4)} ${T}</dd>` : ''}<dt>Private</dt><dd class="mute"><a href="#/cowl/shield">open on Shield</a></dd>`;
       } catch (e) { kv.innerHTML = '<dt>Public</dt><dd>could not read it</dd>'; }
     };
     load();

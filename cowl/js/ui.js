@@ -26,13 +26,13 @@
   // a price as text: COWL says where it is before a market reports a price, never $0
   U.pxText = (sym) => (U.price(sym) ? U.usd(U.price(sym)) : sym === 'COWL' ? (U.launched() ? 'on ' + C.launch.venue : 'launches soon') : 'no market yet');
   U.liveToday = () => (C.contracts.staking
-    ? `Live today: <a href="#/cowl/stake">stake ${C.ticker}</a> and <a href="#/cowl">its contracts</a>.`
+    ? `Live today: <a href="#/cowl/swap">swap</a>, <a href="#/cowl/shield">shield</a>, <a href="#/cowl/stake">stake</a> and <a href="#/cowl/lock">lock</a> ${C.ticker}.`
     : U.launched()
       ? `Live today: <a href="${U.buyUrl()}" target="_blank" rel="noopener">$${C.ticker} on ${C.launch.venue} ↗</a>.`
       : `$${C.ticker} itself launches soon on <a href="${C.launch.url}" target="_blank" rel="noopener">${C.launch.venue} ↗</a>.`);
   U.poolLive = () => !!C.contracts.pool;
-  // the line every part of the private pool carries until the pool is live
-  U.soon = (what = 'This part') => `<p class="soon"><span class="dot"></span>${what} runs on the private pool, which is not live yet. ${U.liveToday()}</p>`;
+  // the line every part that is not built carries
+  U.soon = (what = 'This part') => `<p class="soon"><span class="dot"></span>${what} is not live yet. ${U.liveToday()}</p>`;
   U.tok = (sym) => C.tokens[sym] || { name: sym, mark: 'st-' + sym };
   U.tk = (sym, cls = '') => `<svg class="tk ${cls}" aria-hidden="true"><use href="#${U.tok(sym).mark}"/></svg>`;
   U.mk = (id, cls = '') => `<svg class="tk ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -93,7 +93,7 @@
   U.act = (what, rows = [], after) => {
     if (U.poolLive()) { if (!U.signedIn()) return U.signIn(() => U.act(what, rows, after)); after?.(); return; }
     U.sheet({ title: what, body: `
-      <p style="margin-top:0">This part of <b>${C.name}</b> runs on the private pool, which is not live yet, so nothing is signed or sent. ${U.liveToday()} When the pool is live, this is what goes to your wallet:</p>
+      <p style="margin-top:0">This part of <b>${C.name}</b> is not live yet, so nothing is signed or sent. ${U.liveToday()} Once it is live, this is what goes to your wallet:</p>
       <dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>Network</dt><dd>${C.chain.name} · ${C.chain.id}</dd></dl>
       <button class="go" data-x type="button">Got it</button>` });
   };
@@ -162,7 +162,7 @@
     send: { from: { sym: 'cETH', chain: 'rh' }, to: null, fee: 0, go: 'send',
       hint: () => `<code class="id">${C.idPrefix}</code> stays private. An 0x address leaves the pool.` },
     earn: { from: { sym: 'cETH', chain: 'rh' }, to: { sym: 'COWL', chain: 'rh', label: 'COWL a day' }, fee: 0, go: 'earn', earn: true,
-      hint: () => `Lend private ETH to the pool and earn ${C.ticker} every second. Withdraw any time.`, foot: `Paid in ${C.ticker}. The rate is set when the pool opens.` },
+      hint: () => `Lend private ETH to the pool and earn ${C.ticker} every second. Withdraw any time.`, foot: `Paid in ${C.ticker}. The rate is set when lending opens.` },
     bridge: { from: { sym: 'ETH', chain: 'eth' }, to: { sym: 'ETH', chain: 'rh' }, fee: 0, go: 'bridge',
       hint: () => `The canonical bridge to ${C.chain.name}. About 15 minutes in; out takes the rollup's exit window.`, foot: 'Arrives at the same address on the other chain.' },
   };
@@ -180,7 +180,7 @@
     const out = () => {
       const M = MOVES[st.move], a = parseFloat(st.amount) || 0;
       if (!st.to || !a) return 0;
-      if (M.earn) return 0; // the lending rate is set when the pool opens
+      if (M.earn) return 0; // the lending rate is set when lending opens
       return (a * U.price(st.from.sym) / (U.price(st.to.sym) || 1)) * (1 - M.fee);
     };
     const bal = (s) => { const b = window.Wallet.balances; if (s.chain !== 'rh' || !U.signedIn()) return ''; const v = s.sym === 'ETH' ? b.ETH : s.sym === 'USDG' ? b.USDG : null; return v == null ? '' : 'Balance ' + U.amt(v); };
@@ -191,7 +191,7 @@
         const zero = /^0x/i.test(st.toAddr.trim());
         return `<div class="tiles"><div class="tile full">Chain sees<b>${zero ? 'the amount and the address: it leaves the pool' : 'nothing: not how much, not to whom'}</b></div></div>`;
       }
-      if (st.move === 'earn') return `<div class="tiles"><div class="tile">APY<b>set when the pool opens</b></div><div class="tile">Paid in<b>${C.ticker}, every second</b></div></div>`;
+      if (st.move === 'earn') return `<div class="tiles"><div class="tile">APY<b>set when lending opens</b></div><div class="tile">Paid in<b>${C.ticker}, every second</b></div></div>`;
       if (st.move === 'bridge') return `<div class="tiles"><div class="tile">Arrives<b>${f.chain === 'eth' ? 'about 15 min' : 'about 7 days'}</b></div><div class="tile">Gas<b>about $0.40</b></div></div>`;
       const rate = U.price(f.sym) / (U.price(t.sym) || 1) * (1 - M.fee);
       return `<div class="tiles"><div class="tile">Market<b>1 ${f.sym} = ${U.amt(rate)} ${t.sym}</b></div>

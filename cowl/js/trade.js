@@ -119,7 +119,7 @@
         ${field('You get, about', to(), '', '', { out: true })}
         <div class="tiles" data-tiles></div>
         <button class="go" type="button" data-tgo>…</button>
-        <p class="foot">Pool ETH/${T} on Uniswap v4 · <a href="${C.market?.url || 'https://dexscreener.com/robinhood/' + P.id}" target="_blank" rel="noopener">chart ↗</a> · or buy on <a href="${U.buyUrl()}" target="_blank" rel="noopener">${C.launch.venue} ↗</a>. Private swaps come with the pool, which is not live yet.</p>`;
+        <p class="foot">Pool ETH/${T} on Uniswap v4 · <a href="${C.market?.url || 'https://dexscreener.com/robinhood/' + P.id}" target="_blank" rel="noopener">chart ↗</a> · or buy on <a href="${U.buyUrl()}" target="_blank" rel="noopener">${C.launch.venue} ↗</a>. Private swaps are not built yet; to hold $${T} privately, use <a href="#/cowl/shield">Shield</a>.</p>`;
       paint();
       const b = await balText(from()); const bv = host.querySelector('[data-side="from"] .balv'); if (bv) bv.innerHTML = b;
       requote();
@@ -180,7 +180,7 @@
           <input class="amt txt" data-addr placeholder="0x…" value="${U.esc(st.to)}" spellcheck="false" autocomplete="off" aria-label="Recipient"></div>
         <div class="tiles"><div class="tile full">Chain sees<b>the amount, your address and theirs</b></div></div>
         <button class="go" type="button" data-tgo>${!U.signedIn() ? 'Sign in to send' : 'Send ' + st.sym}</button>
-        <p class="foot">Private sends to a <code class="id">${C.idPrefix}</code> ID come with the pool, which is not live yet.</p>`;
+        <p class="foot">To send privately, use <a href="#/cowl/shield">Shield</a>. Sending to a <code class="id">${C.idPrefix}</code> ID is not live yet.</p>`;
       const iv = host.querySelector('[data-side="from"] .usdv'); if (iv) iv.innerHTML = usd(st.sym, parse(st.amount));
       const b = await balText(st.sym); const bv = host.querySelector('[data-side="from"] .balv'); if (bv) bv.innerHTML = b;
     }
@@ -199,7 +199,7 @@
       if (!t.hasAttribute('data-tgo')) return;
       if (!ready(() => render())) return;
       const who = me(), amt = parse(st.amount), to = st.to;
-      if (to.toLowerCase().startsWith(C.idPrefix)) { U.toast(`Private sends to a ${C.idPrefix} ID come with the pool, which is not live yet. Use an 0x address.`, 6000); return; }
+      if (to.toLowerCase().startsWith(C.idPrefix)) { U.toast(`Sending to a ${C.idPrefix} ID is not live yet. Use an 0x address, or Shield to send privately.`, 6000); return; }
       if (!RE_ADDR.test(to) || /^0x0{40}$/i.test(to) || to.toLowerCase() === X.COWL.toLowerCase()) { U.toast('Enter the 0x address of a wallet (not the token contract).', 6000); return; }
       if (!amt) { U.toast('Enter an amount.'); return; }
       t.disabled = true;

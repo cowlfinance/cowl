@@ -25,10 +25,11 @@ Nothing on the site shows a figure it did not read. A part with no contract says
 
 ## Not built yet
 
-The private pool, and everything that runs on it: shield, private swap, send and pay, the bridge,
-borrowing, farms, notes, etching tokens, Quiver points, tasks, the prover swarm and the Praxis setup
-ceremony. **There are no circuits and no pool contract in this repository.** The site keeps these
-pages, each marked "not live yet", and the Whitepaper and Q-Day pages describe the design.
+Private swaps, private sends to a `cowl1` ID, the bridge, borrowing and vaults, farms, notes across
+two chains, etching tokens, Quiver points, tasks, the prover swarm and a cowl setup ceremony. The site
+keeps these pages, each marked "not live yet", and the Whitepaper and Q-Day pages describe the design.
+The private balance that is live (shield, private send, unshield) runs on tacit's EVM pool: pool and
+router addresses are in `js/config.js` under `privatePools`, and the wallet code is in `../pool-wallet/`.
 
 ## Run it
 
