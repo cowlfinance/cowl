@@ -96,7 +96,7 @@
       <div class="g4">${community()}</div>
     </section>`,
     mount(el) {
-      U.moveCard(el.querySelector('#card-host'), { tabs: [['shield', 'Shield'], ['swap', 'Swap'], ['send', 'Send'], ['earn', 'Earn'], ['more', 'More']], start: 'swap' });
+      U.moveCard(el.querySelector('#card-host'), { tabs: U.launched() ? [['swap', 'Swap'], ['send', 'Send'], ['stake', 'Stake'], ['lock', 'Lock'], ['more', 'More']] : [['shield', 'Shield'], ['swap', 'Swap'], ['send', 'Send'], ['earn', 'Earn'], ['more', 'More']], start: 'swap' });
       el.querySelector('#prices').innerHTML = ['ETH', 'COWL'].map((s) => `<span>${U.tk(s)}${s} <b${U.price(s) ? ` data-px="${s}"` : ''}>${U.pxText(s)}</b></span>`).join('');
       assets(el.querySelector('#assets-box'));
       liveBlock(el);
@@ -236,12 +236,14 @@
   };
 
   /* ─────────────── $COWL ─────────────── */
-  const TOKEN_TABS = [['price', 'Price'], ['swap', 'Swap'], ['stake', 'Stake'], ['lock', 'Lock'], ['send', 'Send'], ['manage', 'Manage'], ['orders', 'Orders'], ['shield', 'Shield'], ['bridge', 'Bridge'], ['fast', 'Fast bridge'], ['vote', 'Vote']];
+  // once $COWL is live, the tabs are what works today; the private ones (shield, bridge, orders, vote) come back with the pool
+  const TOKEN_TABS_LIVE = [['price', 'Price'], ['swap', 'Swap'], ['stake', 'Stake'], ['lock', 'Lock'], ['send', 'Send'], ['manage', 'Manage']];
+  const TOKEN_TABS_SOON = [['price', 'Price'], ['orders', 'Orders'], ['shield', 'Shield'], ['stake', 'Stake'], ['bridge', 'Bridge'], ['fast', 'Fast bridge'], ['manage', 'Manage'], ['vote', 'Vote']];
   V.cowl = {
     title: `$${T} · ${C.name}`,
     html: (p) => {
       const tab = p[0] || 'price';
-      return `<div class="pg-h"><h1 tabindex="-1" style="font-size:44px">$${T}</h1>${segLinks(TOKEN_TABS.map(([k, l]) => ['#/cowl' + (k === 'price' ? '' : '/' + k), l]), '#/cowl' + (tab === 'price' ? '' : '/' + tab))}</div><div id="tp"></div>`;
+      return `<div class="pg-h"><h1 tabindex="-1" style="font-size:44px">$${T}</h1>${segLinks((U.launched() ? TOKEN_TABS_LIVE : TOKEN_TABS_SOON).map(([k, l]) => ['#/cowl' + (k === 'price' ? '' : '/' + k), l]), '#/cowl' + (tab === 'price' ? '' : '/' + tab))}</div><div id="tp"></div>`;
     },
     mount(el, p) {
       const tab = p[0] || 'price', host = el.querySelector('#tp');
@@ -251,7 +253,8 @@
       if (tab === 'swap' || tab === 'lock' || tab === 'send') {
         if (!U.trade.on()) { host.innerHTML = launchCard(); return; }
         host.innerHTML = '<div class="swc"><div data-pub></div></div>';
-        return U.trade[tab](host.querySelector('[data-pub]'));
+        // a swap link can carry an amount and a side: #/cowl/swap/0.01 or #/cowl/swap/1000000/sell
+        return U.trade[tab](host.querySelector('[data-pub]'), tab === 'swap' ? { amount: (p[1] || '').replace(/[^0-9.]/g, ''), side: p[2] } : {});
       }
       if (tab === 'bridge' || tab === 'fast') { host.innerHTML = `<div id="mc"></div><p class="pg-note">${tab === 'fast' ? 'Fast: a provider fronts the exit, in minutes, for a fee.' : 'Standard: the canonical bridge.'} <a href="#/bridge">All routes →</a></p>`; const m = U.moveCard(host.querySelector('#mc'), { start: 'bridge' }); m.state.from.sym = 'COWL'; m.state.to.sym = 'COWL'; m.render(); return; }
       if (tab === 'manage' && U.live.on('COWL')) return U.live.manageCard(host);
@@ -283,7 +286,7 @@
   /* ─────────────── DeFi ─────────────── */
   V.defi = {
     title: `${C.name} defi`,
-    html: (p) => { const t = p[0] || 'swap'; return head('DeFi', U.launched() ? `Swap and stake $${T} today, in public. Private swaps and farms come with the pool.` : 'Swap, farm and stake. Staking comes first; private swaps and farms come with the pool.', `<div>${segLinks([['#/defi', 'Swap'], ['#/defi/farm', 'Farm'], ['#/defi/stake', 'Stake']], t === 'swap' ? '#/defi' : '#/defi/' + t)}</div>`) + '<div id="dh"></div>'; },
+    html: (p) => { const t = p[0] || 'swap'; return head('DeFi', U.launched() ? `Swap and stake $${T} today, in public. Private swaps and farms come with the pool.` : 'Swap, farm and stake. Staking comes first; private swaps and farms come with the pool.', `<div>${segLinks(U.launched() ? [['#/defi', 'Swap'], ['#/defi/stake', 'Stake']] : [['#/defi', 'Swap'], ['#/defi/farm', 'Farm'], ['#/defi/stake', 'Stake']], t === 'swap' ? '#/defi' : '#/defi/' + t)}</div>`) + '<div id="dh"></div>'; },
     mount(el, p) {
       const t = p[0] || 'swap', h = el.querySelector('#dh');
       if (t === 'swap') U.moveCard(h, { start: 'swap' });
