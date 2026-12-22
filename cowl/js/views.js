@@ -237,7 +237,7 @@
 
   /* ─────────────── $COWL ─────────────── */
   // once $COWL is live, the tabs are what works today; the private ones (shield, bridge, orders, vote) come back with the pool
-  const TOKEN_TABS_LIVE = [['price', 'Price'], ['swap', 'Swap'], ['stake', 'Stake'], ['lock', 'Lock'], ['send', 'Send'], ['manage', 'Manage']];
+  const TOKEN_TABS_LIVE = [['price', 'Price'], ['swap', 'Swap'], ['shield', 'Shield'], ['stake', 'Stake'], ['lock', 'Lock'], ['send', 'Send'], ['manage', 'Manage']];
   const TOKEN_TABS_SOON = [['price', 'Price'], ['orders', 'Orders'], ['shield', 'Shield'], ['stake', 'Stake'], ['bridge', 'Bridge'], ['fast', 'Fast bridge'], ['manage', 'Manage'], ['vote', 'Vote']];
   V.cowl = {
     title: `$${T} · ${C.name}`,
@@ -248,6 +248,7 @@
     mount(el, p) {
       const tab = p[0] || 'price', host = el.querySelector('#tp');
       if (tab === 'price' || tab === 'orders') { tokenPage(host, tab); if (U.live.on('COWL')) U.live.onchainCard(host.appendChild(document.createElement('div'))); return; }
+      if (tab === 'shield' && U.priv && U.priv.on()) return U.priv.panel(host);
       if (tab === 'shield') { host.innerHTML = '<div id="mc"></div>'; const m = U.moveCard(host.querySelector('#mc'), { start: 'shield' }); m.state.from.sym = 'COWL'; m.state.to.sym = 'COWL'; m.state.to.priv = true; m.render(); return; }
       if (tab === 'stake') return stakeCard(host);
       if (tab === 'swap' || tab === 'lock' || tab === 'send') {

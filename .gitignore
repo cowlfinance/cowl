@@ -15,3 +15,12 @@ contracts/out/
 contracts/cache/
 contracts/broadcast/
 contracts/deploy/deployed.json
+
+# pool-wallet build inputs and output (the built bundle is committed at cowl/js/vendor/)
+pool-wallet/node_modules/
+pool-wallet/dist/
+pool-wallet/build/
+
+# X drafts and article work files (not part of the site)
+x-posts/
+x-article/

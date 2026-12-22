@@ -1,0 +1,15 @@
+Proving files for the Tacit EVM pool
+====================================
+
+transact.wasm, transact_final.zkey and transact_vk.json in this folder are tacit's ceremony files for its EVM pool
+"transact" circuit, unchanged. Source: https://github.com/src-company/tacit
+
+The wallet (js/vendor/cowl-pool-wallet.js) refuses them unless they match these SHA-256 pins:
+
+  transact.wasm        02dd5e84970e5bc629a7a3cd4d7eae5fc9ca05579fa22c9b39b5ea70c8d8a6c1
+  transact_final.zkey  40758061a0786fb0bdc5e5dec4c354bbf85fc106f7412716e25e781af4e79c4b
+
+The circuit is built with circomlib (https://github.com/iden3/circomlib), which is licensed under the GNU General
+Public License, version 3 (GPL-3.0). transact.wasm is compiled from that circuit and is distributed under GPL-3.0; its
+source is the circuit in the tacit repository above together with circomlib. The full GPL-3.0 text is in
+js/vendor/cowl-pool-wallet.LICENSE.txt.

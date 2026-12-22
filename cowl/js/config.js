@@ -36,6 +36,14 @@ window.CONFIG = {
   },
   l1: { id: 1, name: 'Ethereum', explorer: 'https://etherscan.io' },
 
+  /* private pools: tacit's open-source EVM pool (github.com/src-company/tacit, MIT), proofs made in the browser.
+     ETH is tacit's live pool and relay; the $COWL pool is tacit's token pool at its CreateX address, opened by one
+     transaction from any wallet (deployBlock is then read from the explorer). Not audited by a security firm. */
+  privatePools: {
+    ETH: { pool: '0x000000c2A20657CE25f2Ba99737933D031AFBEE9', router: '0x0000006C96Afa6f1cD4DF8FE19bc0d8B6A6Cd7B5', asset: '0x0000000000000000000000000000000000000000', deployBlock: 73991661, relay: 'https://tacit-evm-pool-keepers.onrender.com/4663/evm-pool/keeper' },
+    COWL: { pool: '0xfB85a94f11f2220c70d680230437168589eeDDC4', router: '0x966590BD7A023456F557E27fc42c7EdeC9595abD', asset: '0x0d46f8c041090ed2ce378dca3b97cb2f96a11980', deployBlock: null, relay: null },
+  },
+
   /* contracts on Robinhood Chain that cowl routes through (public, verified elsewhere) */
   contracts: {
     WETH: '0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73',

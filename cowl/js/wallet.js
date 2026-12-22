@@ -155,6 +155,7 @@
     get state() { return state; },
     get balances() { return bal; },
     wallets, connect, passkey, signOut, rpc, refresh, send, watch,
+    provider() { return state.kind === 'wallet' ? providerOf(state.wallet) : null; },
     on(f) { listeners.add(f); return () => listeners.delete(f); },
     short(a) { return a ? a.slice(0, 6) + '…' + a.slice(-4) : ''; },
     onRobinhood() { return state.kind === 'wallet' && state.chainId === CH.id; },
