@@ -21,35 +21,79 @@
   const parse = (txt) => U.live.parse(txt);
 
   /* ── chain reads: logs from Blockscout (any range, 1,000 a page), the rest from the public RPCs ── */
+  /* Logs come from Blockscout, which serves any block range. Its v1 API (eth_getLogs-style, 1,000 a page) is tried first; when it
+     rate-limits ("Too many requests") past a few retries, the same logs are read from its v2 API (50 a page, newest first),
+     which has its own limits. Either way the wallet gets normal RPC log objects, complete for the range asked. */
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const hex = (n) => '0x' + BigInt(n).toString(16);
+  const BUSY = 'The explorer is busy. Try again in a minute.';
+  async function scout(q) {
+    for (let i = 0; ; i++) {
+      let j = null;
+      try { const r = await fetch(q); j = r.status === 429 ? null : await r.json(); } catch (e) { if (i >= 3) throw e; }
+      if (j && !/too many requests/i.test(j.message || '')) return j;
+      if (i >= 3) throw new Error(BUSY);
+      await sleep(1200 * (i + 1));
+    }
+  }
+  async function v1Logs(a, from, to, topic0) {
+    const out = [];
+    let lo = from;
+    for (;;) {
+      let q = `${SCOUT}?module=logs&action=getLogs&address=${a}&fromBlock=${lo}&toBlock=${to}`;
+      if (topic0) q += `&topic0=${topic0}`;
+      const j = await scout(q);
+      const r = Array.isArray(j.result) ? j.result : [];
+      if (j.status !== '1' && r.length === 0 && !/no (records|logs)/i.test(j.message || '')) throw new Error('Blockscout: ' + (j.message || 'no answer'));
+      for (const l of r) out.push({ address: l.address, topics: (l.topics || []).filter(Boolean), data: l.data, blockNumber: l.blockNumber, blockHash: l.blockHash,
+        transactionHash: l.transactionHash, transactionIndex: l.transactionIndex, logIndex: l.logIndex, removed: false });
+      if (r.length < 1000) return out;
+      const last = BigInt(r[r.length - 1].blockNumber);
+      if (last === lo) throw new Error('Blockscout: over 1,000 logs in one block');
+      lo = last; // the page ended inside this block: read it again; duplicates are dropped below
+    }
+  }
+  async function v2Logs(a, from, to) {
+    const out = [];
+    let params = '', busy = 0;
+    for (let page = 0; page < 2000; page++) {
+      const r = await fetch(`${C.chain.explorer}/api/v2/addresses/${a}/logs${params}`);
+      if (r.status === 429) { if (++busy > 6) throw new Error(BUSY); await sleep(1500 * busy); page--; continue; }
+      if (!r.ok) throw new Error('Blockscout: HTTP ' + r.status);
+      busy = 0;
+      const j = await r.json();
+      let older = false;
+      for (const it of j.items || []) {
+        const b = BigInt(it.block_number);
+        if (b > to) continue;
+        if (b < from) { older = true; break; }
+        out.push({ address: (it.address && it.address.hash) || a, topics: (it.topics || []).filter(Boolean), data: it.data || '0x', blockNumber: hex(b), blockHash: it.block_hash,
+          transactionHash: it.transaction_hash, transactionIndex: '0x0', logIndex: hex(it.index), removed: false });
+      }
+      if (older || !j.next_page_params) return out;
+      params = '?' + new URLSearchParams(j.next_page_params).toString();
+    }
+    throw new Error('Blockscout: too many log pages');
+  }
   async function scoutLogs(f) {
     const to = !f.toBlock || f.toBlock === 'latest' ? BigInt(await W.rpc('eth_blockNumber')) : BigInt(f.toBlock);
     const from = BigInt(f.fromBlock && f.fromBlock !== 'earliest' ? f.fromBlock : 0);
     const want = (f.topics || []).map((t) => (t == null ? null : (Array.isArray(t) ? t : [t]).map((x) => String(x).toLowerCase())));
     const match = (l) => want.every((alts, i) => !alts || alts.includes(String(l.topics[i] || '').toLowerCase()));
+    const topic0 = want[0] && want[0].length === 1 ? want[0][0] : null;
     const out = [], seen = new Set();
     for (const a of Array.isArray(f.address) ? f.address : [f.address]) {
-      let lo = from;
-      for (;;) {
-        let q = `${SCOUT}?module=logs&action=getLogs&address=${a}&fromBlock=${lo}&toBlock=${to}`;
-        if (want[0] && want[0].length === 1) q += `&topic0=${want[0][0]}`;
-        const j = await (await fetch(q)).json();
-        const r = Array.isArray(j.result) ? j.result : [];
-        if (j.status !== '1' && r.length === 0 && !/no (records|logs)/i.test(j.message || '')) throw new Error('Blockscout: ' + (j.message || 'no answer'));
-        for (const l of r) {
-          const k = l.transactionHash + ':' + l.logIndex;
-          if (seen.has(k)) continue;
-          seen.add(k);
-          const log = { address: l.address, topics: (l.topics || []).filter(Boolean), data: l.data, blockNumber: l.blockNumber, blockHash: l.blockHash,
-            transactionHash: l.transactionHash, transactionIndex: l.transactionIndex, logIndex: l.logIndex, removed: false };
-          if (match(log)) out.push(log);
-        }
-        if (r.length < 1000) break;
-        const last = BigInt(r[r.length - 1].blockNumber);
-        if (last === lo) throw new Error('Blockscout: over 1,000 logs in one block');
-        lo = last; // the page ended inside this block: read it again, the ones already seen are skipped
+      let logs;
+      try { logs = await v1Logs(a, from, to, topic0); } catch (e) { if (e.message !== BUSY) throw e; logs = await v2Logs(a, from, to); }
+      for (const l of logs) {
+        const k = l.transactionHash + ':' + BigInt(l.logIndex);
+        if (seen.has(k) || !match(l)) continue;
+        seen.add(k);
+        out.push(l);
       }
     }
-    return out.sort((x, y) => (BigInt(x.blockNumber) === BigInt(y.blockNumber) ? Number(BigInt(x.logIndex) - BigInt(y.logIndex)) : (BigInt(x.blockNumber) < BigInt(y.blockNumber) ? -1 : 1)));
+    const key = (l) => [BigInt(l.blockNumber), BigInt(l.logIndex)];
+    return out.sort((x, y) => { const [bx, ix] = key(x), [by, iy] = key(y); return bx === by ? (ix < iy ? -1 : ix > iy ? 1 : 0) : (bx < by ? -1 : 1); });
   }
   // everything else through tacit's jsonRpc: a failed eth_call keeps the node's revert data, so a raced spend is proved again
   let rpcFn = null;
@@ -61,8 +105,8 @@
   // the block a pool was opened in (a token pool's history starts there), from the explorer once it is open
   async function deployBlockOf(P) {
     if (P.deployBlock != null) return P.deployBlock;
-    const j = await (await fetch(`${SCOUT}?module=contract&action=getcontractcreation&contractaddresses=${P.pool}`)).json();
-    const tx = Array.isArray(j.result) && j.result[0] && j.result[0].txHash;
+    const v2 = await fetch(`${C.chain.explorer}/api/v2/addresses/${P.pool}`).then((r) => r.json()).catch(() => ({}));
+    const tx = v2.creation_transaction_hash || v2.creation_tx_hash;
     if (!tx) throw new Error('The explorer has not indexed the pool yet. Try again in a minute.');
     const r = await read('eth_getTransactionReceipt', [tx]);
     return (P.deployBlock = Number(BigInt(r.blockNumber)));

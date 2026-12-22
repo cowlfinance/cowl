@@ -8,7 +8,7 @@ Private DeFi on Robinhood Chain (chain id 4663). Site: <https://cowl.pw> · X: [
 - **Working on cowl.pw:** swap, stake, lock and send $COWL, and a private balance (shield, private send, unshield).
 - **Private balance:** runs on tacit's open-source EVM pool ([github.com/src-company/tacit](https://github.com/src-company/tacit), MIT); proofs are made in the browser by the bundle built from `pool-wallet/` (GPL-3.0).
   - ETH uses tacit's live pool and relay.
-  - The $COWL pool is tacit's token pool at its CreateX address. It opens with one transaction from any wallet; until then the site says it is not open.
+  - The $COWL pool is tacit's token pool, opened on 2026-12-22 in block 144168618: pool `0xfB85a94f11f2220c70d680230437168589eeDDC4`, router `0x966590BD7A023456F557E27fc42c7EdeC9595abD`.
   - These contracts are tacit's, not cowl's, and have not been audited by a security firm. Private swaps, the bridge and orders are not built.
 
 ## What is here
