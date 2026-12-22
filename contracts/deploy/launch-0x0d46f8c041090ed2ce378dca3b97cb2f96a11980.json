@@ -1,0 +1,39 @@
+{
+  "out": {
+    "COWL": {
+      "contract": "launched token",
+      "address": "0x0d46f8c041090ed2ce378dca3b97cb2f96a11980",
+      "external": true
+    },
+    "lock": {
+      "contract": "CowlLock",
+      "address": "0xded1d1e9ae71777b7f5bffb53b01a984959c333d",
+      "external": true
+    },
+    "staking": {
+      "contract": "CowlStaking",
+      "address": "0xb0a388355c4471701ea46325beafa2883389316d",
+      "tx": "0x0e57da7c72c5f4dc024571d8ec4ed1095fd62482293584eec670e92f9eb7b3ea",
+      "block": 144138160,
+      "gasUsed": 1201900,
+      "args": [
+        [
+          "address",
+          "0x0d46f8c041090ed2ce378dca3b97cb2f96a11980"
+        ],
+        [
+          "address",
+          "0x0d46f8c041090ed2ce378dca3b97cb2f96a11980"
+        ],
+        [
+          "address",
+          "0xd4d571064e7d324a4f5eedc881978d9928a03758"
+        ]
+      ],
+      "constructorArgs": "0x0000000000000000000000000d46f8c041090ed2ce378dca3b97cb2f96a119800000000000000000000000000d46f8c041090ed2ce378dca3b97cb2f96a11980000000000000000000000000d4d571064e7d324a4f5eedc881978d9928a03758"
+    }
+  },
+  "token": "0x0d46f8c041090ed2ce378dca3b97cb2f96a11980",
+  "chainId": 4663,
+  "deployer": "0xd4d571064e7d324a4f5eedc881978d9928a03758"
+}

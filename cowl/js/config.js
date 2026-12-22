@@ -44,7 +44,7 @@ window.CONFIG = {
     /* The contracts in contracts/deploy/deployed.json (a 100M COWL, its staking and governor) were a
        pre-launch test run: they are not $COWL and are not shown. Only the lock is reused: it takes any token. */
     COWL: '0x0d46f8c041090ed2ce378dca3b97cb2f96a11980',          // the CA of $COWL on Pons: set at launch
-    staking: '',       // CowlStaking for that CA: deployed from your wallet after launch
+    staking: '0xb0a388355c4471701ea46325beafa2883389316d',       // CowlStaking for that CA: deployed from your wallet after launch
     lock: '0xded1d1e9ae71777b7f5bffb53b01a984959c333d',      // public time-locks for any token or LP position
     governor: '',      // needs a token with votes: none at launch
     vesting: '',       // team vesting (optional)

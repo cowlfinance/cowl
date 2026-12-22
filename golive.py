@@ -112,7 +112,10 @@ def write_config(**vals):
 
 
 def current(key):
-    m = re.search(rf"\b{key}: '([^']*)'", CFG.read_text())
+    # read it from the contracts section only: testRun also has a COWL line (the pre-launch test token)
+    src = CFG.read_text()
+    a, b = section(src, "  contracts: {", "\n  },")
+    m = re.search(rf"\b{key}: '([^']*)'", src[a:b])
     return m.group(1) if m else ""
 
 
