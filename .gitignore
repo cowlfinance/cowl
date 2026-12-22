@@ -1,0 +1,17 @@
+# local tooling
+.claude/
+.DS_Store
+__pycache__/
+
+# Vercel's link to the project (local only)
+cowl/.vercel/
+
+# launch/: backups golive.py makes; live.json is the launch record and is kept
+launch/*
+!launch/live.json
+
+# Foundry build output and simulation records (not real deployments)
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/deploy/deployed.json
