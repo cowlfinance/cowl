@@ -10,6 +10,10 @@ window.CONFIG = {
 
   /* $COWL launches on Pons. At launch, golive.py sets contracts.COWL (the CA) and launch.buy (the buy link),
      and every page turns from "launches soon" to the live token. */
+  /* the Uniswap v4 pool $COWL trades in (opened by Pons): native ETH / COWL, read from its Initialize event.
+     The swap card uses it through the Universal Router and the V4 quoter below. */
+  cowlPool: { id: '0x7cbdd650df83d7c4617abb73449d7279a02a911a261c5febe3102544e8411247', c0: '0x0000000000000000000000000000000000000000',
+    c1: '0x0d46f8c041090ed2ce378dca3b97cb2f96a11980', fee: 0, tickSpacing: 200, hooks: '0xb496109611aafb4f4b3792fff19f7bc80e5d65cc' },
   launch: { venue: 'Pons', url: 'https://ponsfamily.com', buy: 'https://ponsfamily.com/launchpad/0x0d46f8c041090ed2ce378dca3b97cb2f96a11980' },
 
   /* A test run deployed before launch. It is NOT $COWL; the Security page names it so nobody mistakes it. */

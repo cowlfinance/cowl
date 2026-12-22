@@ -236,7 +236,7 @@
   };
 
   /* ─────────────── $COWL ─────────────── */
-  const TOKEN_TABS = [['price', 'Price'], ['orders', 'Orders'], ['shield', 'Shield'], ['stake', 'Stake'], ['bridge', 'Bridge'], ['fast', 'Fast bridge'], ['manage', 'Manage'], ['vote', 'Vote']];
+  const TOKEN_TABS = [['price', 'Price'], ['swap', 'Swap'], ['stake', 'Stake'], ['lock', 'Lock'], ['send', 'Send'], ['manage', 'Manage'], ['orders', 'Orders'], ['shield', 'Shield'], ['bridge', 'Bridge'], ['fast', 'Fast bridge'], ['vote', 'Vote']];
   V.cowl = {
     title: `$${T} · ${C.name}`,
     html: (p) => {
@@ -248,6 +248,11 @@
       if (tab === 'price' || tab === 'orders') { tokenPage(host, tab); if (U.live.on('COWL')) U.live.onchainCard(host.appendChild(document.createElement('div'))); return; }
       if (tab === 'shield') { host.innerHTML = '<div id="mc"></div>'; const m = U.moveCard(host.querySelector('#mc'), { start: 'shield' }); m.state.from.sym = 'COWL'; m.state.to.sym = 'COWL'; m.state.to.priv = true; m.render(); return; }
       if (tab === 'stake') return stakeCard(host);
+      if (tab === 'swap' || tab === 'lock' || tab === 'send') {
+        if (!U.trade.on()) { host.innerHTML = launchCard(); return; }
+        host.innerHTML = '<div class="swc"><div data-pub></div></div>';
+        return U.trade[tab](host.querySelector('[data-pub]'));
+      }
       if (tab === 'bridge' || tab === 'fast') { host.innerHTML = `<div id="mc"></div><p class="pg-note">${tab === 'fast' ? 'Fast: a provider fronts the exit, in minutes, for a fee.' : 'Standard: the canonical bridge.'} <a href="#/bridge">All routes →</a></p>`; const m = U.moveCard(host.querySelector('#mc'), { start: 'bridge' }); m.state.from.sym = 'COWL'; m.state.to.sym = 'COWL'; m.render(); return; }
       if (tab === 'manage' && U.live.on('COWL')) return U.live.manageCard(host);
       if (tab === 'manage') { host.innerHTML = launchCard(); return; }
@@ -265,7 +270,7 @@
     host.innerHTML = `<div class="narrow"><div class="card" style="margin-top:22px">
       <div style="display:flex;align-items:center;gap:14px">${U.tk('COWL')}<b class="num" style="font:400 40px/1 var(--serif)" data-px="COWL">${U.pxText('COWL')}</b></div>
       <dl class="kv" data-mkt style="margin-top:10px">${mktRows()}</dl>
-      <div class="acts" style="margin-top:14px"><a class="go" href="${U.buyUrl()}" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none;width:auto;padding:0 26px;margin:0">Buy $${T} ↗</a><a class="btn sm" href="${C.chain.explorer}/token/${C.contracts.COWL}" target="_blank" rel="noopener">Blockscout ↗</a></div></div></div>`;
+      <div class="acts" style="margin-top:14px"><a class="go" href="${U.buyUrl()}" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none;width:auto;padding:0 26px;margin:0">Buy $${T} ↗</a><a class="btn sm" href="#/cowl/swap">Swap here</a><a class="btn sm" href="#/cowl/stake">Stake</a><a class="btn sm" href="#/cowl/lock">Lock</a><a class="btn sm" href="${C.chain.explorer}/token/${C.contracts.COWL}" target="_blank" rel="noopener">Blockscout ↗</a></div></div></div>`;
     U.live.market().then(() => { const d = host.querySelector('[data-mkt]'); if (d) d.innerHTML = mktRows(); }).catch(() => {});
   }
   function stakeCard(host) {
@@ -278,7 +283,7 @@
   /* ─────────────── DeFi ─────────────── */
   V.defi = {
     title: `${C.name} defi`,
-    html: (p) => { const t = p[0] || 'swap'; return head('DeFi', 'Swap, farm and stake. Staking comes first; private swaps and farms come with the pool.', `<div>${segLinks([['#/defi', 'Swap'], ['#/defi/farm', 'Farm'], ['#/defi/stake', 'Stake']], t === 'swap' ? '#/defi' : '#/defi/' + t)}</div>`) + '<div id="dh"></div>'; },
+    html: (p) => { const t = p[0] || 'swap'; return head('DeFi', U.launched() ? `Swap and stake $${T} today, in public. Private swaps and farms come with the pool.` : 'Swap, farm and stake. Staking comes first; private swaps and farms come with the pool.', `<div>${segLinks([['#/defi', 'Swap'], ['#/defi/farm', 'Farm'], ['#/defi/stake', 'Stake']], t === 'swap' ? '#/defi' : '#/defi/' + t)}</div>`) + '<div id="dh"></div>'; },
     mount(el, p) {
       const t = p[0] || 'swap', h = el.querySelector('#dh');
       if (t === 'swap') U.moveCard(h, { start: 'swap' });

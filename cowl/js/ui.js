@@ -216,6 +216,13 @@ ${st.move === 'swaprh' ? `<div class="tile full">Route<b>Uniswap v4 · ${f.sym}/
           `<a class="opt" href="${h}" style="height:auto;padding:10px 14px;text-decoration:none"><span><b style="font-weight:500">${b}</b><br><small class="mute">${s}</small></span><span class="end">→</span></a>`).join('')}</div></div>`;
         wire(); return;
       }
+      // swap and send work today in public, on Robinhood Chain: the real cards take over these two tabs
+      if (U.trade && U.trade.on() && (st.move === 'swap' || st.move === 'swaprh' || st.move === 'send')) {
+        box.innerHTML = `<div class="swc">${tabBar}<div data-pub></div></div>`;
+        box.querySelector('.swc').addEventListener('click', (e) => { const t = e.target.closest('[data-tab]'); if (!t) return; load(t.dataset.tab); if (t.dataset.tab === 'more') st.move = 'more'; render(); });
+        U.trade[st.move === 'send' ? 'send' : 'swap'](box.querySelector('[data-pub]'), { to: st.toAddr, amount: st.amount });
+        return;
+      }
       const o = out();
       const toSide = st.move === 'send'
         ? `<div class="f" data-side="to" style="min-height:100px"><div class="f-h"><span>To</span><span>anyone, on either chain</span></div>
