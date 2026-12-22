@@ -111,6 +111,8 @@ canvas.gx-field { opacity: 1; }
 
 .chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--mute) 70%, transparent); background: color-mix(in srgb, var(--ink) 9%, transparent); font-weight: 500; white-space: nowrap; }
 .chip:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); }
+.chip.gh { width: 40px; padding: 0; justify-content: center; flex: none; color: var(--ink); }
+.chip.gh svg { width: 18px; height: 18px; display: block; }
 .chip .av { width: 22px; height: 22px; border-radius: 50%; display: block; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hair-2); flex: none; display: inline-block; }
 .dot.on { background: var(--ok); }

@@ -131,7 +131,7 @@
   else if (fs) { fs.href = 'https://github.com/src-company/tacit'; fs.textContent = 'Fork of tacit'; }
   // the footer's GitHub icon
   const fg = document.getElementById('ft-gh');
-  if (fg && C.links.github) fg.href = C.links.github; else if (fg) fg.remove();
+  for (const g of [fg, document.getElementById('hd-gh')]) { if (g && C.links.github) g.href = C.links.github; else if (g) g.remove(); }
   // the footer's token link: the contract once launched, the launchpad before
   const ft = document.getElementById('ft-token');
   if (ft && C.contracts.COWL) { ft.href = `${C.chain.explorer}/token/${C.contracts.COWL}`; ft.textContent = 'Contract'; }

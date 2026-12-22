@@ -11,6 +11,8 @@
   U.int = (n) => (n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-US'));
   U.usd = (n, d) => {
     if (n == null || isNaN(n)) return '—';
+    // a tiny price, like a new token's, keeps three significant digits instead of showing $0.0000
+    if (d == null && n > 0 && n < 0.01) return '$' + Number(n).toLocaleString('en-US', { maximumSignificantDigits: 3 });
     if (d == null) d = n >= 1000 ? 0 : n >= 1 ? 2 : 4;
     return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   };
