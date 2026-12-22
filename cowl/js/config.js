@@ -10,7 +10,7 @@ window.CONFIG = {
 
   /* $COWL launches on Pons. At launch, golive.py sets contracts.COWL (the CA) and launch.buy (the buy link),
      and every page turns from "launches soon" to the live token. */
-  launch: { venue: 'Pons', url: 'https://ponsfamily.com', buy: '' },
+  launch: { venue: 'Pons', url: 'https://ponsfamily.com', buy: 'https://ponsfamily.com/launchpad/0x0d46f8c041090ed2ce378dca3b97cb2f96a11980' },
 
   /* A test run deployed before launch. It is NOT $COWL; the Security page names it so nobody mistakes it. */
   testRun: {
@@ -43,7 +43,7 @@ window.CONFIG = {
        as soon as its address is set here. The deploy page writes these for you. */
     /* The contracts in contracts/deploy/deployed.json (a 100M COWL, its staking and governor) were a
        pre-launch test run: they are not $COWL and are not shown. Only the lock is reused: it takes any token. */
-    COWL: '',          // the CA of $COWL on Pons: set at launch
+    COWL: '0x0d46f8c041090ed2ce378dca3b97cb2f96a11980',          // the CA of $COWL on Pons: set at launch
     staking: '',       // CowlStaking for that CA: deployed from your wallet after launch
     lock: '0xded1d1e9ae71777b7f5bffb53b01a984959c333d',      // public time-locks for any token or LP position
     governor: '',      // needs a token with votes: none at launch
