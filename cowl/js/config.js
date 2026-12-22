@@ -97,6 +97,6 @@ window.CONFIG = {
     x: 'https://x.com/cowlfinance',
     xHandle: '@cowlfinance',
     discord: '',                               // empty: the Discord links are hidden
-    github: 'https://github.com/cowlfinance',
+    github: 'https://github.com/cowlfinance/cowl',  // the header and footer GitHub icons open the repo
   },
 };

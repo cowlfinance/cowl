@@ -555,7 +555,7 @@
   V.crowd = {
     title: 'Crowd',
     html: () => head('Crowd', `Where to find ${C.name}, and how to help.`) + `<div class="g4 wrap" style="margin-top:26px">${community()}</div>
-      <div class="wrap"><div class="card" style="margin-top:14px"><h3>Join</h3><p class="note">Follow ${C.links.xHandle} for news. Tasks and the prover swarm open with the private pool.</p><div class="acts"><a class="btn" href="${C.links.x}" target="_blank" rel="noopener">${C.links.xHandle} on X ↗</a>${C.links.github ? `<a class="btn" href="${C.links.github}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}${C.links.discord ? `<a class="btn" href="${C.links.discord}" target="_blank" rel="noopener">Discord ↗</a>` : ''}<a class="btn" href="#/tasks">Tasks</a><a class="btn" href="#/prove">Prove</a></div></div></div>`,
+      <div class="wrap"><div class="card" style="margin-top:14px"><h3>Join</h3><p class="note">Follow ${C.links.xHandle} for news. Tasks and the prover swarm are not built yet.</p><div class="acts"><a class="btn" href="${C.links.x}" target="_blank" rel="noopener">${C.links.xHandle} on X ↗</a>${C.links.github ? `<a class="btn" href="${C.links.github}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}${C.links.discord ? `<a class="btn" href="${C.links.discord}" target="_blank" rel="noopener">Discord ↗</a>` : ''}<a class="btn" href="#/tasks">Tasks</a><a class="btn" href="#/prove">Prove</a></div></div></div>`,
     mount: (el) => communityFigures(el),
   };
   V.qday = {
